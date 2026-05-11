@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smoky Effect - Sequential Return</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Área de influência para o mouse ficar longe */
+        .smoke-container {
+            padding: 300px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .word {
+            display: flex;
+            cursor: default;
+        }
+
+        .char {
+            display: inline-block;
+            color: #fff;
+            font-size: 6rem;
+            font-weight: bold;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            /* Suavidade do movimento */
+            transition: all 2.5s ease-in-out;
+            opacity: 1;
+            filter: blur(0);
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        /* Estado de fumaça (indo para o mesmo lado) */
+        .char.active {
+            transform: translateY(-150px) translateX(100px) rotate(20deg);
+            filter: blur(25px);
+            opacity: 0;
+            transition: all 3s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="smoke-container">
+        <div class="word">
+            <span class="char">s</span>
+            <span class="char">m</span>
+            <span class="char">o</span>
+            <span class="char">k</span>
+            <span class="char">y</span>
+        </div>
+    </div>
+
+    <script>
+        const characters = document.querySelectorAll('.char');
+        const container = document.querySelector('.smoke-container');
+
+        characters.forEach((char) => {
+            char.addEventListener('mouseenter', () => {
+                // Remove qualquer delay de retorno para a letra sumir na hora que tocar
+                char.style.transitionDelay = '0s';
+                char.classList.add('active');
+            });
+        });
+
+        container.addEventListener('mouseleave', () => {
+            characters.forEach((char, index) => {
+                // Aplica um atraso progressivo (0.3s * posição da letra)
+                // O S (index 0) volta primeiro, o Y (index 4) por último
+                char.style.transitionDelay = (index * 0.3) + 's';
+                char.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
